@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Services - Portfolio</title>
+    <!-- Same dependencies -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 350px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .flip-card-front {
+            background-color: var(--bg-darker);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--text-gradient-start), var(--text-gradient-end));
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .price-text {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-light">
+
+    <!-- Navbar (Reuse) -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-effect">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient" href="index.html">PORTFOLIO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-5 mt-5">
+        <div class="container py-5 text-center">
+            <h1 class="display-4 fw-bold mb-3">My <span class="text-gradient">Services</span></h1>
+            <p class="lead text-secondary">High-quality web solutions tailored to your needs.</p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="pb-5 mb-5">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Service 1 -->
+                <div class="col-lg-4">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="bi bi-window-fullscreen fs-1 text-primary mb-3"></i>
+                                <h3 class="fw-bold">Web Development</h3>
+                                <p class="text-secondary">Custom websites built with modern frameworks like React and
+                                    Vue.</p>
+                                <p class="text-primary mt-auto fw-bold text-uppercase small ls-1">Hover for Pricing</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3 class="mb-3">Starting At</h3>
+                                <div class="price-text mb-3">$499</div>
+                                <ul class="list-unstyled mb-4">
+                                    <li>Responsive Design</li>
+                                    <li>SEO Optimization</li>
+                                    <li>3 Revisions</li>
+                                </ul>
+                                <a href="index.html#contact"
+                                    class="btn btn-light rounded-pill px-4 fw-bold text-primary">Hire Me</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="col-lg-4">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="bi bi-cart3 fs-1 text-info mb-3"></i>
+                                <h3 class="fw-bold">E-Commerce</h3>
+                                <p class="text-secondary">Full-featured online stores with secure payment integration.
+                                </p>
+                                <p class="text-info mt-auto fw-bold text-uppercase small ls-1">Hover for Pricing</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3 class="mb-3">Starting At</h3>
+                                <div class="price-text mb-3">$999</div>
+                                <ul class="list-unstyled mb-4">
+                                    <li>Product Management</li>
+                                    <li>Payment Gateway</li>
+                                    <li>Admin Dashboard</li>
+                                </ul>
+                                <a href="index.html#contact"
+                                    class="btn btn-light rounded-pill px-4 fw-bold text-primary">Hire Me</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="col-lg-4">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="bi bi-speedometer2 fs-1 text-warning mb-3"></i>
+                                <h3 class="fw-bold">Optimization</h3>
+                                <p class="text-secondary">Speed up your existing website and improve Google Core Web
+                                    Vitals.</p>
+                                <p class="text-warning mt-auto fw-bold text-uppercase small ls-1">Hover for Pricing</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3 class="mb-3">Starting At</h3>
+                                <div class="price-text mb-3">$299</div>
+                                <ul class="list-unstyled mb-4">
+                                    <li>Performance Audit</li>
+                                    <li>Image Optimization</li>
+                                    <li>Code Minification</li>
+                                </ul>
+                                <a href="index.html#contact"
+                                    class="btn btn-light rounded-pill px-4 fw-bold text-primary">Hire Me</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FAQ Teaser -->
+            <div class="row mt-5 justify-content-center text-center">
+                <div class="col-lg-8">
+                    <div class="p-5 bg-darker rounded border border-secondary border-opacity-10">
+                        <h3 class="fw-bold mb-3">Need a Custom Quote?</h3>
+                        <p class="text-secondary mb-4">Every project is unique. Let's discuss your specific requirements
+                            and build something amazing together.</p>
+                        <a href="index.html#contact" class="btn btn-primary rounded-pill px-5">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker py-4 border-top border-secondary border-opacity-10 mt-auto">
+        <div class="container text-center">
+            <p class="small text-secondary mb-0">&copy; 2024 Portfolio. Designed & Built with <i
+                    class="bi bi-heart-fill text-danger"></i></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

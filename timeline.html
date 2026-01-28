@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Timeline - Portfolio</title>
+    <!-- Same dependencies -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-container.left {
+            left: 0;
+        }
+
+        .timeline-container.right {
+            left: 50%;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: var(--bg-dark);
+            border: 4px solid var(--primary-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-container.right::after {
+            left: -16px;
+        }
+
+        .content {
+            padding: 20px 30px;
+            background-color: var(--bg-darker);
+            position: relative;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .content:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-container.before::before {
+                left: 60px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+
+            .timeline-container.left,
+            .timeline-container.right {
+                left: 0;
+            }
+
+            .timeline-container.left::after,
+            .timeline-container.right::after {
+                left: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-light">
+
+    <!-- Navbar (Reuse) -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-effect">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient" href="index.html">PORTFOLIO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="timeline.html">Timeline</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-5 mt-5">
+        <div class="container py-5 text-center">
+            <h1 class="display-4 fw-bold mb-3">Experience & <span class="text-gradient">Education</span></h1>
+            <p class="lead text-secondary">My professional journey so far.</p>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="pb-5 mb-5">
+        <div class="container timeline">
+
+            <!-- Item 1 -->
+            <div class="timeline-container left">
+                <div class="content shadow-sm">
+                    <h2 class="fw-bold fs-4">Senior Web Developer</h2>
+                    <h6 class="text-primary mb-3">2023 - Present</h6>
+                    <p class="text-secondary small mb-2">Tech Solutions Inc.</p>
+                    <p class="text-light-50">Leading the frontend team in rebuilding the legacy platform using Next.js
+                        and Tailwind CSS. Improved performance scores by 40%.</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="timeline-container right">
+                <div class="content shadow-sm">
+                    <h2 class="fw-bold fs-4">Full Stack Developer</h2>
+                    <h6 class="text-primary mb-3">2021 - 2023</h6>
+                    <p class="text-secondary small mb-2">Creative Agency</p>
+                    <p class="text-light-50">Developed custom WordPress themes and plugins for high-profile clients.
+                        Managed deployment pipelines and server configurations.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="timeline-container left">
+                <div class="content shadow-sm">
+                    <h2 class="fw-bold fs-4">Junior Developer</h2>
+                    <h6 class="text-primary mb-3">2020 - 2021</h6>
+                    <p class="text-secondary small mb-2">StartUp Hub</p>
+                    <p class="text-light-50">Collaborated with designers to implement pixel-perfect UIs. Integrated
+                        RESTful APIs and optimized database queries.</p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="timeline-container right">
+                <div class="content shadow-sm">
+                    <h2 class="fw-bold fs-4">BS Computer Science</h2>
+                    <h6 class="text-primary mb-3">2016 - 2020</h6>
+                    <p class="text-secondary small mb-2">University of Technology</p>
+                    <p class="text-light-50">Graduated with Honors. Focused on Software Engineering and Human-Computer
+                        Interaction.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker py-4 border-top border-secondary border-opacity-10 mt-auto">
+        <div class="container text-center">
+            <p class="small text-secondary mb-0">&copy; 2024 Portfolio. Designed & Built with <i
+                    class="bi bi-heart-fill text-danger"></i></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
